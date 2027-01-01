@@ -836,7 +836,7 @@ namespace Hackbox.Builders
             {
                 if (!string.IsNullOrEmpty(submitLabel))
                 {
-                    component["submit"] = new ParameterListParameter(ParameterListBuilder.Create().SetLabel("submitLabel").SetStyle(submitStyleOverrides));
+                    component["submit"] = new ParameterListParameter(ParameterListBuilder.Create().SetLabel(submitLabel).SetStyle(submitStyleOverrides ?? new ParameterList()));
                 }
             }
 
@@ -864,7 +864,7 @@ namespace Hackbox.Builders
         {
             if (!string.IsNullOrEmpty(submitLabel))
             {
-                component["submit"] = new ParameterListParameter(ParameterListBuilder.Create().SetLabel("submitLabel").SetStyle(submitStyleOverrides));
+                component["submit"] = new ParameterListParameter(ParameterListBuilder.Create().SetLabel(submitLabel).SetStyle(submitStyleOverrides ?? new ParameterList()));
             }
 
             if (hoverStyleOverrides != null)

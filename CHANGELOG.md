@@ -3,6 +3,15 @@ All notable changes to this project will be documented in this file.
  
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [v0.16.0] - 2026-12-31
+
+### Added
+- `submit` (`label` and `style`) is now available on TextInput and Range, in the inspector and through `PresetBuilder.SetSubmit`. It styles the full-width submit button that Hackbox now shows below these inputs in place of the paper airplane icon.
+
+### Fixed
+- `PresetBuilder.SetSubmit` no longer fails its assertion on Sort presets.
+- `ParameterListBuilder.SetStyle` no longer throws a `NullReferenceException`. This also broke the `submitLabel` and submit style arguments of `PresetBuilder.SetChoices` and of `StateBuilder.AddChoicesComponent` and `AddSortComponent`.
+
 ## [v0.15.0] - 2026-06-13
 
 ### Changed

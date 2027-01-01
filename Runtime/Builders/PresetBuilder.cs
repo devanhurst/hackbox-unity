@@ -282,7 +282,10 @@ namespace Hackbox.Builders
         /// <returns>The current instance of <see cref="PresetBuilder"/>.</returns>
         public PresetBuilder SetSubmit(ParameterList parameterList)
         {
-            Debug.Assert(PresetType == Preset.PresetType.Choices);
+            Debug.Assert(PresetType == Preset.PresetType.Choices ||
+                PresetType == Preset.PresetType.Sort ||
+                PresetType == Preset.PresetType.TextInput ||
+                PresetType == Preset.PresetType.Range);
 
             ParameterListBuilder.SetSubmit(parameterList);
             return this;
@@ -628,7 +631,12 @@ namespace Hackbox.Builders
 
                 if (!string.IsNullOrEmpty(submitLabel) || submitStyleParameterList != null)
                 {
-                    ParameterListBuilder.SetSubmit(ParameterListBuilder.Create().SetLabel(submitLabel).SetStyle(submitStyleParameterList));
+                    ParameterListBuilder submitBuilder = ParameterListBuilder.Create().SetStyle(submitStyleParameterList ?? new ParameterList());
+                    if (!string.IsNullOrEmpty(submitLabel))
+                    {
+                        submitBuilder.SetLabel(submitLabel);
+                    }
+                    ParameterListBuilder.SetSubmit(submitBuilder);
                 }
             }
 
