@@ -47,6 +47,7 @@ namespace Hackbox.Parameters
             ["radius"] = new ParameterInfoEntry(new StringParameter() { Name = "radius", Value = "10px" }, "The radius of the border."),
             ["shadow"] = new ParameterInfoEntry(new StringParameter() { Name = "shadow", Value = "5px 5px #000000" }, "The shadow of the element."),
             ["step"] = new ParameterInfoEntry(new IntParameter() { Name = "step", Value = 1 }, "The step increment."),
+            ["style"] = new ParameterInfoEntry(new ParameterListParameter() { Name = "style", Value = new ParameterList() }, "The styling of the element."),
             ["submit"] = new ParameterInfoEntry(new ParameterListParameter() { Name = "submit", Value = new ParameterList() }, "Defines the submit button."),
             ["text"] = new ParameterInfoEntry(new StringParameter() { Name = "text", Value = "Text" }, "The text that appears on the element."),
             ["type"] = new ParameterInfoEntry(new StringParameter() { Name = "type", Value = "text" }, "The type of the input."),
@@ -102,10 +103,11 @@ namespace Hackbox.Parameters
                                 ["type"] = new StringParameter() { Value = "text" },
                                 ["max"] = new IntParameter() { Value = 100 },
                                 ["min"] = new IntParameter() { Value = 0 },
-                                ["step"] = new IntParameter() { Value = 1 }
+                                ["step"] = new IntParameter() { Value = 1 },
+                                ["submit"] = new ParameterListParameter() { Value = new ParameterList() }
                             };
                         }
-                        return null;
+                        return GetDefaultInputSubmitParameters(parameterChain);
 
                     case Preset.PresetType.Buzzer:
                         if (parameterChain == null || parameterChain.Length == 0)
@@ -169,10 +171,11 @@ namespace Hackbox.Parameters
                                 ["event"] = new StringParameter() { Value = "buzz" },
                                 ["max"] = new IntParameter() { Value = 100 },
                                 ["min"] = new IntParameter() { Value = 0 },
-                                ["step"] = new IntParameter() { Value = 1 }
+                                ["step"] = new IntParameter() { Value = 1 },
+                                ["submit"] = new ParameterListParameter() { Value = new ParameterList() }
                             };
                         }
-                        return null;
+                        return GetDefaultInputSubmitParameters(parameterChain);
 
                     default:
                         return null;
@@ -187,6 +190,41 @@ namespace Hackbox.Parameters
             if (parent is UIComponent component)
             {
                 return GetDefaultParameters(component.Preset, parameterChain);
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Gets the defaults for the submit button below an input (TextInput and Range).
+        /// The button is styled as a Button, not as the input it belongs to.
+        /// </summary>
+        private static Dictionary<string, Parameter> GetDefaultInputSubmitParameters(Parameter[] parameterChain)
+        {
+            int length = parameterChain.Length;
+
+            if (parameterChain[length - 1].Name == "submit")
+            {
+                return new Dictionary<string, Parameter>()
+                {
+                    ["label"] = new StringParameter() { Value = "Submit" },
+                    ["style"] = new ParameterListParameter() { Value = new ParameterList() }
+                };
+            }
+
+            if (length >= 2 && parameterChain[length - 1].Name == "style" && parameterChain[length - 2].Name == "submit")
+            {
+                Dictionary<string, Parameter> parameters = GetDefaultStyleParameters(Preset.PresetType.Button);
+                parameters.Remove("grid");
+                parameters.Remove("gridColumns");
+                parameters.Remove("gridGap");
+                parameters.Remove("gridRowHeight");
+                return parameters;
+            }
+
+            if (length >= 3 && parameterChain[length - 1].Name == "hover" && parameterChain[length - 2].Name == "style" && parameterChain[length - 3].Name == "submit")
+            {
+                return GetDefaultStyleParameters(Preset.PresetType.Button, parameterChain[length - 1]);
             }
 
             return null;
